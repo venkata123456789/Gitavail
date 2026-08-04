@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#121212;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:400px;
+            background:#1e1e1e;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .header{
+            background:#00b894;
+            color:white;
+            text-align:center;
+            padding:15px;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .chat-box{
+            height:400px;
+            padding:15px;
+            overflow-y:auto;
+            color:white;
+        }
+
+        .message{
+            margin:10px 0;
+            padding:10px;
+            border-radius:8px;
+        }
+
+        .user{
+            background:#0984e3;
+            text-align:right;
+        }
+
+        .bot{
+            background:#2d3436;
+        }
+
+        .input-area{
+            display:flex;
+            border-top:1px solid #444;
+        }
+
+        input{
+            flex:1;
+            padding:15px;
+            border:none;
+            outline:none;
+            background:#2d3436;
+            color:white;
+        }
+
+        button{
+            padding:15px 20px;
+            border:none;
+            background:#00b894;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#00a383;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        AI Agent
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">
+            Hello! I am your AI Agent.
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask something...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+    let input = document.getElementById("userInput");
+    let chatBox = document.getElementById("chatBox");
+
+    if(input.value.trim() === ""){
+        return;
+    }
+
+    // User Message
+    let userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.innerText = input.value;
+    chatBox.appendChild(userMessage);
+
+    let text = input.value;
+
+    input.value = "";
+
+    // Dummy AI Response
+    setTimeout(() => {
+
+        let botMessage = document.createElement("div");
+        botMessage.className = "message bot";
+        botMessage.innerText = "You said: " + text;
+        chatBox.appendChild(botMessage);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
